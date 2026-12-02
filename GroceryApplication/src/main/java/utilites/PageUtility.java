@@ -13,6 +13,8 @@ import org.openqa.selenium.support.ui.Select;
 
 public class PageUtility {
 	
+	public WebDriver driver;
+	
 	public void selectDragDropWithValue(WebElement element, String value) {
 
 		Select object=new Select(element);
@@ -38,7 +40,7 @@ public class PageUtility {
 		}
 	
 	
-	public void verifyActions(WebElement element, WebDriver driver) {
+	public void verifyActions(WebElement element) {
 		
 		
 		Actions actionRightClick =new Actions(driver);
@@ -46,7 +48,7 @@ public class PageUtility {
 		}
 	
 	
-	public void verifyMouseHover(WebElement element, WebDriver driver) {
+	public void verifyMouseHover(WebElement element) {
 		
 		
 		Actions actionMouseHover =new Actions(driver);
@@ -55,14 +57,14 @@ public class PageUtility {
 		
 	}
 	
-	public void verifyDoubleClick(WebElement element, WebDriver driver) {
+	public void verifyDoubleClick(WebElement element) {
 		
 		Actions actionDoubleClick =new Actions(driver);
 		actionDoubleClick.doubleClick(element).build().perform();
 		
 	}
 	
-	public void dragAndDrop(WebElement drag, WebElement drop, WebDriver driver) {
+	public void dragAndDrop(WebElement drag, WebElement drop) {
 		
 		
 		Actions draganddropref = new Actions(driver);
@@ -80,14 +82,16 @@ public class PageUtility {
 	}
 
 	
-public void verifyjavaScript(WebElement element, WebDriver driver) {
-		
-		
-		JavascriptExecutor js =(JavascriptExecutor) driver;
-		js.executeScript("arguments[0].click();", element);
-		
-		js.executeScript("window.scrollBy(0,350)","");
-	}
+	public void scrollToElement() {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+	    js.executeScript("window.scrollBy(0,350)");
+		}
+	
+	public void scrollToSave(WebElement element) {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+	    js.executeScript("arguments[0].click();", element);
+		}
+
 	
 		
 

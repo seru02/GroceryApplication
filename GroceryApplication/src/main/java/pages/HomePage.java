@@ -20,7 +20,7 @@ public class HomePage {
 	@FindBy(linkText="Logout")WebElement logoutButton;
 	@FindBy(xpath="//div[@class='inner']//p[text()='Admin Users']/../following-sibling::a")WebElement moreInfoAdmin;
 	@FindBy(id="un")WebElement searchuname;
-	
+	@FindBy(xpath = "/html/body/div/div[1]/section/div/div/div[8]/div/a")WebElement manageDeliveryMoreInfo;
     
 	public void signinButton()
 	{
@@ -39,5 +39,11 @@ public class HomePage {
 	
 	public void clickOnMoreInfo() {
 		moreInfoAdmin.click();
+	}
+	
+	public DeliveryboyPage clickmanageDeliveryMoreInfo() {
+		manageDeliveryMoreInfo.click();
+		return new DeliveryboyPage(driver);
+
 	}
 }

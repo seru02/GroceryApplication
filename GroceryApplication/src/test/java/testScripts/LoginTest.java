@@ -14,7 +14,7 @@ import utilites.ExcelUtiles;
 
 public class LoginTest extends Base{
 	
-	HomePage hp = new HomePage(driver);
+	HomePage hp;
 	
 	@Test(priority=1,description="user is login with valid creds",groups= {"smoke"})
 	public void verifyUserLoginWithValidCredentials() throws IOException
@@ -36,9 +36,7 @@ public class LoginTest extends Base{
 		LoginPage lp = new LoginPage(driver);
 		String uName = ExcelUtiles.readStringData(1, 0, "loginData");
 		String uPassword = ExcelUtiles.readStringData(1, 1, "loginData");
-		lp.enterUserName(uName);
-		lp.enterUserPassword(uPassword);
-		lp.signinButton();
+		lp.enterUserName(uName).enterUserPassword(uPassword).signinButton();
 		//assertion
 		String actual=lp.verifyPageName();
 		String expected = "7rmart supermarket";
@@ -49,14 +47,16 @@ public class LoginTest extends Base{
 	}
 
 	@Test(priority=3,description="user is login with invalid password",dataProvider = "LoginData")
+	
+	
+	
+	
 	public void verifyUserLoginWithValidUserName(String uName,String uPassword) throws IOException {
 
 		LoginPage lp = new LoginPage(driver);
 		//String uName = ExcelUtiles.readStringData(2, 0, "loginData");
 		//String uPassword = ExcelUtiles.readStringData(2, 1, "loginData");
-		lp.enterUserName(uName);
-		lp.enterUserPassword(uPassword);
-		lp.signinButton();
+		lp.enterUserName(uName).enterUserPassword(uPassword).signinButton();
 		//assertion
 		String actual=lp.verifyPageName();
 		String expected = "7rmart supermarket";
@@ -71,9 +71,7 @@ public class LoginTest extends Base{
 		LoginPage lp = new LoginPage(driver);
 		String uName = ExcelUtiles.readStringData(3, 0, "loginData");
 		String uPassword = ExcelUtiles.readStringData(3, 1, "loginData");
-		lp.enterUserName(uName);
-		lp.enterUserPassword(uPassword);
-		lp.signinButton();
+		lp.enterUserName(uName).enterUserPassword(uPassword).signinButton();
 		//assertion
 		String actual=lp.verifyPageName();
 		String expected = "7rmart supermarket";
